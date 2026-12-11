@@ -1,8 +1,8 @@
 id=SQLITE3
 name=SQLite3 for Android
-version=3.53.4
-versionCode=20260724
+version=3.55.0
+versionCode=20261207
 author=@illumi
-description=Replaces system SQLite3 with an optimized build and auto-optimizes all system databases.
+description=Installs an optimized SQLite3 build and auto-optimizes all system databases.
 banner=https://raw.githubusercontent.com/DEMONNICA/SQLite3-for-Android/refs/heads/main/SQLITE3.jpg
 axeronPlugin=666
