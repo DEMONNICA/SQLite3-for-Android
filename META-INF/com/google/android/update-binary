@@ -1,21 +1,32 @@
-#!/bin/sh
+#!/sbin/sh
 umask 022
 
-MAGISK_MIN_VER=20400
-MAGISK_FUNCTIONS="/data/adb/magisk/util_functions.sh"
-
-error_exit() {
-    echo "********************************"
-    echo " Please install Magisk v20.4+! "
-    echo "********************************"
-    exit 1
+ui_print() {
+  echo "$1"
 }
+
+require_new_magisk() {
+  ui_print "*******************************"
+  ui_print " Please install Magisk v20.4+! "
+  ui_print "*******************************"
+  exit 1
+}
+
+OUTFD="$2"
+ZIPFILE="$3"
 
 mount /data 2>/dev/null
 
-[ -f "$MAGISK_FUNCTIONS" ] || error_exit
-. "$MAGISK_FUNCTIONS"
-[ "$MAGISK_VER_CODE" -lt "$MAGISK_MIN_VER" ] && error_exit
+if [ ! -f "/data/adb/magisk/util_functions.sh" ]; then
+  require_new_magisk
+fi
+
+. "/data/adb/magisk/util_functions.sh"
+
+if [ -z "$MAGISK_VER_CODE" ] || [ "$MAGISK_VER_CODE" -lt 20400 ]; then
+  require_new_magisk
+fi
 
 install_module
+
 exit 0
