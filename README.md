@@ -2,22 +2,27 @@
 
 > [!NOTE]
 > ```
-> Replaces system SQLite3 with an optimized build and auto-optimizes all system databases.
+> Installs an optimized SQLite3 build and auto-optimizes all system databases.
 > ```
 
 > [!IMPORTANT]
 > Features ✨:
-> 1. SQLite version `3.53.4 2026-07-24 19:02:57`
+> 1. SQLite version `3.55.0 2026-12-07 14:18:39`
 > 2. Supports `ARM64, ARMv7a, x86, and x86_64` architectures.
-> 3. Removes leftover files from uninstalled apps.
-> 4. Optimizes all system databases automatically.
-> 5. Trims unused storage blocks to extend lifespan.
+> 3. Frees up storage by removing leftover database files from uninstalled apps.
+> 4. Improves app performance by optimizing all system databases on every boot.
+> 5. Extends storage lifespan by trimming unused blocks on storage partitions.
 
 > [!TIP]
-> 1. Supports `AxManager` and their forks — `Non-Root or Root`.
+> 1. Supports `AxManager` and their forks.
 > 2. Supports `APatch` `KernelSU` `Magisk` and their forks.
 > 3. Minimum Android `10 SDK 29`.
-> 4. This module requires a **Hybrid Mount** module to enable system binary overlay support — [Download Meta](https://github.com/Hybrid-Mount/meta-hybrid_mount/releases) or any compatible alternative.
+> 4. <details>
+>    <summary>Use a metamodule for compatibility with this module</summary>
+>
+>    [Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount) | [NoMount](https://github.com/maxsteeel/nomount) | [ZeroMount](https://github.com/Enginex0/zeromount) | [Mountify](https://github.com/backslashxx/mountify)
+>
+>    </details>
 
 > [!WARNING]
 > 1. If you do not fully understand what a modification does, do not apply it.
