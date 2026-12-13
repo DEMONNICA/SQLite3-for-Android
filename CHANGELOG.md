@@ -21,7 +21,8 @@
 > - Fixed `service.sh` and `optimize.sh` using the system `sqlite3` instead of the module binary in Axeron plugin root mode — now uses `$AXERONBIN/sqlite3`.
 > - Fixed `optimize.sh` deleting `-wal` and `-shm` files of databases that failed `integrity_check` for reasons other than corruption (locked, encrypted, or inaccessible) — now only malformed databases are counted as corrupt and cleaned.
 > - Fixed `optimize.sh` deleting databases of every app when `pm list packages` returns empty or fails — the removal of databases from uninstalled packages is now skipped unless the package list is valid.
-> - Removed `VortexSU`, `Kokoro Mask`, `FolkLite` and `SukiSU Ultra` (`com.vortexsu.vortexsu`, `moe.bemly.kokoro`, `mi.yuki.folk`, `com.sukisu.ultra`), and the `VorteXSU`, `ReSukiSU` and `SukiSU Ultra` spoofed labels, from `detect_root_all` in `customize.sh`.
+> - Fixed `optimize.sh` sharing one temporary directory between runs — a second run (for example Action during the boot optimization) deleted the files of the first, leaving the notification counts empty while still reporting success. Each run now uses its own directory and exits when it cannot create it.
+> - Removed `VortexSU`, `Kokoro Mask`, `FolkLite`, `SukiSU Ultra` and `Wild KSU` (`com.vortexsu.vortexsu`, `moe.bemly.kokoro`, `mi.yuki.folk`, `com.sukisu.ultra`, `com.twj.wksu`), and the `VorteXSU`, `ReSukiSU`, `SukiSU Ultra` and `Wild KSU` spoofed labels, from `detect_root_all` in `customize.sh`.
 > - Removed `Optimization completed.` echo from `optimize.sh` and `Optimization running in background.` message from `action.sh`.
 ---
 
